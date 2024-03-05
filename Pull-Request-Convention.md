@@ -1,4 +1,4 @@
-## github branch 전략
+## GitHub branch 전략
 
 <div align="center">
 <img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/063019a2-83df-4eb0-98a3-aab14b090316" width="640" />
@@ -52,3 +52,9 @@ develop 브랜치는 통합 개발 브랜치의 역할을 하며, 이 브랜치�
 - 가지가 뻗어나오는 곳: master
 - 뻗어나갔던 가지가 다시 합쳐지는 곳: develop, master
 - 이름 설정: hotfix-{issue-number}
+
+## GitHub Flow
+
+<div align="center">
+<img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/f48b9a51-50df-4bdf-9079-145ac6215993" width="640" />
+</div>
