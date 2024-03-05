@@ -5,7 +5,7 @@
 - [[Commit Convention]]
 - [[Pull Request Convention]]
 
-### 🙋 Agile Process
+### 🔁 Agile Process
 
 0. 기획
 1. 데일리 스크럼
