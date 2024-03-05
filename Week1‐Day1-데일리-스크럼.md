@@ -13,5 +13,5 @@
 
 ### 앞으로 할 일
 
-- WebView & Architecture 공부
+- WebView & FSD Architecture 공부
 - Application Spec 작성
