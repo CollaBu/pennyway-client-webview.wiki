@@ -1,4 +1,4 @@
-### Convention
+### 🤝 Convention
 
 - [[Naming Rule]]
 - [Type & Interface Rule]()
