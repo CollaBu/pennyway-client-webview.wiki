@@ -1,3 +1,6 @@
-[[Home]]
-- [[네이밍 규칙]]
-- [[타입 및 인터페이스 규칙]]
+### Convention
+
+- [[Naming Rule]]
+- [Type & Interface Rule]()
+- [Commit Convention]()
+- [Pull Request Convention]()
