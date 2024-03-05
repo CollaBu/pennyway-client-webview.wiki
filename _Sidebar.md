@@ -2,7 +2,7 @@
 
 - [[네이밍 규칙]]
 - [[타입 & 인터페이스 규칙]]
-- [[Commit 컨벤션]]
+- [[Commit Convention]]
 - [[Pull Request Convention]]
 
 ### 🙋 Agile Process
