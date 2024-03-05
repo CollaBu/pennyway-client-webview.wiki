@@ -13,6 +13,6 @@
 
 ### 앞으로 할 일
 
-- WebView & FSD Architecture 공부
+- WebView & FSD Architecture 학습
 - Architecture 공부 후에 디자인 패턴이랑 스타일 시트 설정
 - Application Spec 작성
