@@ -5,7 +5,13 @@
 - [[Commit Convention]]
 - [[Pull Request Convention]]
 
-### 🧑‍💻 기타
+### 🛠️ 설계
+
+- [[Directory Structure]]
+- [[Design Pattern]]
+- [[Component Structure]]
+
+🧑‍💻 설계
 
 - [[기술 스택]]
-- [[구조 설계]]
+- [[WebView Flow]]
