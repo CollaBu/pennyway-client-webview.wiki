@@ -1,7 +1,7 @@
 ### 🤝 Convention
 
-- [[네이밍 규칙]]
-- [[타입 & 인터페이스 규칙]]
+- [[Naming Rule]]
+- [[Type & Interface Rule]]
 - [[Commit Convention]]
 - [[Pull Request Convention]]
 
@@ -11,7 +11,6 @@
 - [[Design Pattern]]
 - [[Component Structure]]
 
-🧑‍💻 설계
+### 🧑‍💻 기타
 
-- [[기술 스택]]
-- [[WebView Flow]]
+- [[Application Spec]]
