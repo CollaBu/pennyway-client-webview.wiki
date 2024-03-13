@@ -1,1 +1,20 @@
-음
+- .pnp.cjs
+  - Yarn Berry에서는 무거운 node_modules 대신, 패키지들에 대한 정보를 zip으로 압축해 .yarn/cache 폴더에 저장합니다.
+  - .pnp.cjs는 이 정보를 찾기 위한 의존성 트리 정보가 담겨있습니다.
+  - Yarn Berry는 디스크 I/O 같이 node_modules에서 느린 작업을 .pnp.cjs의 자료구조로 대체합니다.
+- .pnp.loader.mjs
+  - ESM(ECMAScript Modules) 환경에서 Yarn Berry의 PnP 기능을 사용하기 위한 파일입니다.
+- .yarnrc.yml
+  - Yarn Berry의 설정 파일입니다.
+  - yarnPath: Yarn의 version을 고정합니다.
+  - nodeLinker: Node의 package를 설치할 때, 어떤 방법을 사용할 지 결정합니다. 저희는 따로 작성하지 않았기에 default인 pnp가 적용됩니다.
+- package.json
+  - 프로젝트의 패키지와 패키지의 의존성을 정의한 파일로, 패키지 매니저가 관리합니다.
+- tsconfig.json
+  - Typescript 컴파일러의 설정 파일입니다.
+- tsconfig.node.json
+  - Node.js 환경에서 실행되는 Typescript파일에 대한 컴파일러 설정파일입니다.
+- vite.config.ts
+  - Vite 프로젝트 설정 파일입니다.
+- yarn.lock
+  - Yarn에서 프로젝트에서 사용하는 모든 패키지의 버전을 기록한 파일입니다.
