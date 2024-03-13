@@ -1,11 +1,11 @@
-## GitHub branch 전략
+## GitHub Flow
 
 <div align="center">
-<img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/063019a2-83df-4eb0-98a3-aab14b090316" width="640" />
+<img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/f48b9a51-50df-4bdf-9079-145ac6215993" width="640" />
 </div>
 
-- main: 라이브 서버에 제품으로 **출시**되는 브랜치
-- develop: 다음 출시 버전을 대비하여 **개발**하는 브랜치
+- main: 라이브 서버에 제품으로 **출시**되는 브랜치(PM 승인 후 병합 가능)
+- develop: 다음 출시 버전을 대비하여 **개발**하는 브랜치(팀원 중 한 명 이상에게 리뷰받은 후 승인 후 병합 가능)
 - feature: **추가 기능 개발** 브랜치. develop 브랜치의 하위 브랜치로 생성된다.
 - release: **다음 버전 출시**를 준비하는 브랜치. develop 브랜치를 release 브랜치로 옮긴 후 QA, 테스트를 진행하고 master 브랜치로 merge한다.
 - hotfix: master 브랜치에서 발생한 **버그를 수정**하는 브랜치
@@ -52,12 +52,3 @@ develop 브랜치는 통합 개발 브랜치의 역할을 하며, 이 브랜치�
 - 가지가 뻗어나오는 곳: main
 - 뻗어나갔던 가지가 다시 합쳐지는 곳: develop, main
 - 이름 설정: hotfix-{issue-number}
-
-## GitHub Flow
-
-<div align="center">
-<img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/f48b9a51-50df-4bdf-9079-145ac6215993" width="640" />
-</div>
-
-- main -> 배포 버전 (PM - 양재서 승인 후 병합 가능)
-- develop -> 개발 버전 (팀원 중 한 명 이상에게 리뷰받은 후 승인 후 병합 가능)
