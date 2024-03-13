@@ -8,13 +8,11 @@
 - .yarnrc.yml
   - Yarn Berry의 설정 파일입니다.
   - yarnPath: Yarn의 version을 고정합니다.
-  - nodeLinker: Node의 package를 설치할 때, 어떤 방법을 사용할 지 결정합니다. 저희는 따로 작성하지 않았기에 default인 pnp가 적용됩니다.
+  - nodeLinker: Node의 package를 설치할 때, 어떤 방법을 사용할 지 결정합니다. 따로 작성하지 않았기에 pnp가 적용됩니다.
 - package.json
   - 프로젝트의 패키지와 패키지의 의존성을 정의한 파일로, 패키지 매니저가 관리합니다.
 - tsconfig.json
   - Typescript 컴파일러의 설정 파일입니다.
-- tsconfig.node.json
-  - Node.js 환경에서 실행되는 Typescript파일에 대한 컴파일러 설정파일입니다.
 - vite.config.ts
   - Vite 프로젝트 설정 파일입니다.
 - yarn.lock
