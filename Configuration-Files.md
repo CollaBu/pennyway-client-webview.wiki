@@ -2,6 +2,7 @@
   - Yarn Berry에서는 무거운 node_modules 대신, 패키지들에 대한 정보를 zip으로 압축해 .yarn/cache 폴더에 저장합니다.
   - .pnp.cjs는 이 정보를 찾기 위한 의존성 트리 정보가 담겨있습니다.
   - Yarn Berry는 디스크 I/O 같이 node_modules에서 느린 작업을 .pnp.cjs의 자료구조로 대체합니다.
+
 - .pnp.loader.mjs
   - ESM(ECMAScript Modules) 환경에서 Yarn Berry의 PnP 기능을 사용하기 위한 파일입니다.
 - .yarnrc.yml
