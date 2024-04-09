@@ -15,7 +15,7 @@
 1. Merge on develop branch
 2. Github Actions 실행
    - `deploy.yml`에 등록된 workflow를 실행합니다.
-   - docker에 `pennyway/pennyway-webview`에 이미지를 업로드합니다.
+   - docker에 pennyway/pennyway-webview에 이미지를 업로드합니다.
    - docker hub에 pennyway/pennyway-webview 이미지를 push합니다.
    - 기존에 docker container에서 동작하고 있었던, webview container를 중지합니다.
    - 기존에 있던 AWS EC2 서버에 등록된 이미지를 제거하고, docker hub에 등록된 pennyway/pennyway-webview 이미지를 pull합니다.
