@@ -1,4 +1,4 @@
-### 지속적 통합(Continuous Integration)
+### 1. 지속적 통합(Continuous Integration)
 
 <img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/58e01b9c-c38b-4287-81e2-08e285d3001f" alt="pennyway_ci_pipeline" width="640" />
 
@@ -8,7 +8,7 @@
    - AWS Amplify가 Pull Request 요청에 대한 Web Preview URL을 댓글로 제공합니다.
 3. 2번 단계가 성공적으로 완료될 시, 코드 리뷰를 진행합니다.
 
-### 지속적 배포(Continuous Deployment)
+### 2. 지속적 배포(Continuous Deployment)
 
 <img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/6342244a-4bd8-4b4b-abb9-ed8d0e8c09ac" alt="pennyway_cd_pipeline" width="640" />
 
