@@ -9,7 +9,7 @@
 
 - [[Directory Structure]]
 - [[Design Pattern]]
-- [[Component Structure]]
+- [[CI/CD Pipeline]]
 
 ### 🧑‍💻 기타
 
