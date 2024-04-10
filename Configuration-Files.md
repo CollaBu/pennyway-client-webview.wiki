@@ -8,7 +8,7 @@
 - .yarnrc.yml
   - Yarn Berry의 설정 파일입니다.
   - yarnPath: Yarn의 version을 고정합니다.
-  - nodeLinker: Node의 package를 설치할 때, 어떤 방법을 사용할 지 결정합니다. 따로 작성하지 않았기에 pnp가 적용됩니다.
+  - nodeLinker: Node의 package를 설치할 때, 어떤 방법을 사용할 지 결정합니다. 현재 임시로 node_modules를 사용 중이며, 추후 pnp로 변경할 계획입니다.
 - package.json
   - 프로젝트의 패키지와 패키지의 의존성을 정의한 파일로, 패키지 매니저가 관리합니다.
 - tsconfig.json
