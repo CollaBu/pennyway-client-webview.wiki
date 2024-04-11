@@ -24,7 +24,7 @@
 
 ## Pull Request Title Convention
 
-- Document(📋): 문서 작업을 진행하였을 경우 ex) 📋 React 버전 업데이트
+- Document(📑): 문서 작업을 진행하였을 경우 ex) 📑 React 버전 업데이트
 - Setting(⚙️): 세팅과 작업을 진행하였을 경우 ex) ⚙️ CI/CD 파이프라인 구축
 - Feature(✨): 새로운 기능을 추가하였을 경우 ex) ✨ 피드 메인 페이지 UI 구축 및 API 연결
 - Fix(🛠️): 어떠한 기능에 대한 수정을 하였을 경우 ex) 🛠️ 피드 메인 API 로직 수정
