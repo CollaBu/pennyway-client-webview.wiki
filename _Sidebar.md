@@ -12,7 +12,7 @@
 - [[CI/CD Pipeline]]
 - [[API Specification]]
    - [Feed](https://github.com/CollaBu/pennyway-client-webview/wiki/Feed-API-Specification)
-   - User
+   - [User](https://github.com/CollaBu/pennyway-client-webview/wiki/User-API-Specification)
 
 ### 🧑‍💻 기타
 
