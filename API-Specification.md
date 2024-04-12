@@ -1,56 +1,33 @@
 ## 피드
 
-|        기능        | 메서드 | URI                     |               비고               |
-| :----------------: | :----: | :---------------------- | :------------------------------: |
-|   피드 목록 조회   |  GET   | /feeds                  |                ⚠️                |
-|     피드 작성      |  POST  | /feeds                  |                ⚠️                |
-|     피드 상세      |  GET   | /feeds/{feed_id}        |                ⚠️                |
-|     피드 수정      |  PUT   | /feeds/{feed_id}        |                ⚠️                |
-|     피드 삭제      | DELETE | /feeds/{feed_id}        |                ⚠️                |
-|    피드 좋아요     |  POST  | /feeds/{feed_id}/like   |                ⚠️                |
-|     피드 신고      |  POST  | /feeds/{feed_id}/report |                ⚠️                |
-| 피드 이미지 업로드 |  POST  | /feeds/{feed_id}/image  | ✨ 방법 논의 필요 (preSignedURL) |
-|  피드 이미지 제거  | DELETE | /feeds/{feed_id}/image  |        ✨ 방법 논의 필요         |
+- ✅: 확인 완료
+- ⚠️: 대기 상태
+- ❌: 논의 필요
 
-### 피드 목록 조회
+|       기능        | 메서드 | URI                     | 비고 |
+| :---------------: | :----: | :---------------------- | :--: |
+|  피드 목록 조회   |  GET   | /feeds                  |  ⚠️  |
+|     피드 작성     |  POST  | /feeds                  |  ⚠️  |
+|     피드 상세     |  GET   | /feeds/{feed_id}        |  ⚠️  |
+|     피드 수정     |  PUT   | /feeds/{feed_id}        |  ⚠️  |
+|     피드 삭제     | DELETE | /feeds/{feed_id}        |  ⚠️  |
+|    피드 좋아요    |  POST  | /feeds/{feed_id}/like   |  ⚠️  |
+|     피드 신고     |  POST  | /feeds/{feed_id}/report |  ⚠️  |
+| preSignedURL 요청 |  POST  | .                       |  ❌  |
+| S3 이미지 업로드  |  POST  | .                       |  ❌  |
+|  S3 이미지 제거   | DELETE | .                       |  ❌  |
 
-- request: X
-- response: Feed[]
+### 0️⃣ 타입 정의
 
-### 피드 작성
-
-```tsx
-// request
-interface Request {
-  title: string;
-  content: string;
-  images: string[]; // 프론트 업로드 or 서버 업로드 논의 필요
-  scope: "public" | "friends" | "private";
-}
-
-// response: 성공 | 실패에 따른 응답 코드
-```
-
-### 피드 상세
-
-- request: X
-- response: Feed + Comment
-
-```tsx
+```typescript
 interface Feed {
-  id: string | number; // id 값을 string으로 설정하는지 number로 설정하는지?
+  id: string | number; // 🚨 질문 리스트 2
+
   user: {
-    // 게시물을 작성한 유저 정보
-    id: string | number;
+    id: string | number; // 🚨 질문 리스트 2
     profile_image: string;
     name: string;
-    // 1. 팔로우 되었는지와 자기 게시물인지에 대한 여부를 변수 하나로 체킹한다.
-    // ex)
-    //    relationship_status: 'self' | 'following' | 'none'
-    // 2. 각 상태를 변수로 분리한다.
-    // ex)
-    //    is_follow: boolean
-    //    is_self_feed: boolean
+    relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
   };
 
   title: string;
@@ -65,23 +42,142 @@ interface Feed {
 
   updated_at: string;
 }
-```
 
-### 피드 수정
+interface Comment {
+  id: string | number; // 🚨 질문 리스트 2
 
-```tsx
-// request
-interface Request {
-  title: string;
+  user: {
+    id: string | number; // 🚨 질문 리스트 2
+    profile_image: string;
+    name: string;
+    relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
+  };
+
   content: string;
-  images: string[]; // 프론트 업로드 or 서버 업로드 논의 필요
-  scope: "public" | "friends" | "private";
+  updated_at: string;
 }
-
-// response: 성공 | 실패 응답 코드
 ```
 
-### 피드 삭제
+### 1️⃣ 피드 목록 조회
+
+```typescript
+interface Request {
+  uri: "/feeds";
+  method: "GET";
+  query: {
+    feed_id: number | string;
+  };
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    domains: Feed[]; // 0️⃣ Feed
+  };
+}
+```
+
+### 2️⃣ 피드 작성
+
+```typescript
+interface Request {
+  uri: "/feeds";
+  method: "POST";
+  body: {
+    title: string;
+    content: string;
+    images: string[];
+    scope: "public" | "friends" | "private";
+  };
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    // 🚨 질문 리스트 1
+  };
+}
+```
+
+### 3️⃣ 피드 상세
+
+```typescript
+interface Request {
+  uri: "/feeds?feed_id={feed_id}";
+  method: "GET";
+  query: {
+    feed_id: string | number; // 🚨 질문 리스트 2
+  };
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    domain: {
+      feed: Feed; // 0️⃣ Feed
+      comments: Comment[]; // 0️⃣ Comment
+    };
+  };
+}
+```
+
+### 4️⃣ 피드 수정
+
+```tsx
+interface Request {
+  uri: "/feeds/{feed_id}";
+  method: "PUT";
+  body: {
+    title: string;
+    content: string;
+    images: string[];
+    scope: "public" | "friends" | "private"; // 🚨 질문 리스트 4
+  };
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    // 🚨 질문 리스트 1
+  };
+}
+```
+
+### 5️⃣ 피드 삭제
+
+```tsx
+interface Request {
+  uri: "/feeds/{feed_id}";
+  method: "DELETE";
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    // 🚨 질문 리스트 1
+  };
+}
+```
+
+### 6️⃣ 피드 좋아요
+
+```tsx
+interface Request {
+  uri: "/feeds/{feed_id}/like";
+  method: "POST";
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    // 🚨 질문 리스트 1
+  };
+}
+```
 
 ```tsx
 // request
@@ -92,36 +188,40 @@ interface Request {
 // response: 성공 | 실패 응답 코드
 ```
 
-### 피드 좋아요
+### 7️⃣ 피드 신고
 
 ```tsx
-// request
 interface Request {
-  feed_id: number | string; // number로 할지 string으로 할지, 서버에서 정해줘야함
+  uri: "/feeds/{feed_id}/report";
+  method: "POST";
+  body: {
+    select: string; // 🚨 질문 리스트 5
+    content: string; // 🚨 질문 리스트 6
+    is_blind: boolean;
+  };
 }
 
-// response: 성공 | 실패 응답 코드
-```
-
-### 피드 신고
-
-```tsx
-// request
-interface Request {
-  feed_id: number | string; // number로 할지 string으로 할지, 서버에서 정해줘야함
+interface Response {
+  code: "2000";
+  data: {
+    // 🚨 질문 리스트 1
+  };
 }
-
-// response: 성공 | 실패 응답 코드
 ```
 
-### 피드 이미지 업로드 (presignedURL)
+## 🚨 질문 리스트
 
-- 보류
-
-### 피드 이미지 제거
-
-- 보류
-
+1. 작성 완료, 좋아요 성공, 신고 성공에 대한 응답 데이터는 무엇으로 설정해야 하나요?
+2. 게시물, 유저와 같은 고유 Id 타입 확정 필요 (`string` vs `bigint`)
+3. 팔로우 여부와 자기 게시물 여부에 대한 여부 체킹에 대한 방법
+   - 변수 하나로 체크하는 방법
+     `relationship_status: 'self' | 'following' | 'none'`
+   - 변수 두개로 체크하는 방법
+     `is_follow: boolean`
+     `is_self_feed: boolean`
+4. 공개 범위 변수 명 어떤 걸로 정의하는게 좋을까
+5. 신고하기 사유에 대한 변수명과 타입을 어떻게 설정하는 것이 좋을까?
+6. 신고하기 내용에 대한 변수명을 뭐로 설정하는 것이 좋을까?
 
 ## 유저
 
