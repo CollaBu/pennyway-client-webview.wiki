@@ -7,9 +7,9 @@
 |     피드 삭제     | DELETE | /feeds/{feed_id}        |  ⚠️  |
 |    피드 좋아요    |  POST  | /feeds/{feed_id}/like   |  ⚠️  |
 |     피드 신고     |  POST  | /feeds/{feed_id}/report |  ⚠️  |
-| preSignedURL 요청 |  POST  | .                       |  ❌  |
-| S3 이미지 업로드  |  POST  | .                       |  ❌  |
-|  S3 이미지 제거   | DELETE | .                       |  ❌  |
+| preSignedURL 요청 |  .     | .                       |  ❌  |
+| S3 이미지 업로드  |  .      | .                       |  ❌  |
+|  S3 이미지 제거   | .      | .                       |  ❌  |
 
 - ✅: 확인 완료
 - ⚠️: 대기 상태
