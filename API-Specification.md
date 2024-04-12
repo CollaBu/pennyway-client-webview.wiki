@@ -125,7 +125,7 @@ interface Response {
 
 ### 4️⃣ 피드 수정
 
-```tsx
+```typescript
 interface Request {
   uri: "/feeds/{feed_id}";
   method: "PUT";
@@ -147,7 +147,7 @@ interface Response {
 
 ### 5️⃣ 피드 삭제
 
-```tsx
+```typescript
 interface Request {
   uri: "/feeds/{feed_id}";
   method: "DELETE";
@@ -164,7 +164,7 @@ interface Response {
 
 ### 6️⃣ 피드 좋아요
 
-```tsx
+```typescript
 interface Request {
   uri: "/feeds/{feed_id}/like";
   method: "POST";
@@ -179,18 +179,9 @@ interface Response {
 }
 ```
 
-```tsx
-// request
-interface Request {
-  feed_id: number | string; // number로 할지 string으로 할지, 서버에서 정해줘야함
-}
-
-// response: 성공 | 실패 응답 코드
-```
-
 ### 7️⃣ 피드 신고
 
-```tsx
+```typescript
 interface Request {
   uri: "/feeds/{feed_id}/report";
   method: "POST";
