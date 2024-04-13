@@ -18,7 +18,7 @@ interface User {
   relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
 }
 
-interface Feed { 
+interface Feed {
   id: string | number; // 🚨 질문 리스트 2
   title: string;
   content: string;
@@ -55,36 +55,40 @@ interface Response {
 ```typescript
 // 일반 사용자 검색
 interface Request {
-  uri: "/search/users";
+  uri: "/search/users?q=";
   method: "GET"
   query:{
     user_id: number;
   }
+  body: {};
 }
 
 interface Response {
-    code: "2000";
-    data:{
-        domains: User[] // 0️⃣ User
-    }
+  code: "2000";
+  data:{
+    domains: User[] // 0️⃣ User
+  }
 }
 
 // 좋아요 사용자 검색
 interface Request {
-  uri: "/search/like";
+  uri: "/search/like?q=";
   method: "GET"
   query:{
     user_id: number;
   }
+  body: {};
 }
 
 interface Response {
-    code: "2000";
-    data:{
-        domains: User[] // 0️⃣ User
-    }
+  code: "2000";
+  data:{
+    domains: User[] // 0️⃣ User
+  }
 }
 
+
+// request
 // 사용자 + (게시물 검색 - 추후 등록된다면)
 `/search/top?q=${}`
 
@@ -96,14 +100,19 @@ interface Response {
 ### 3️⃣ 사용자 프로필 조회
 ```tsx
 interface Request {
-  uri: '/users/{user_id}';
+  uri: '/users/{user_id}?page=';
   method: 'GET';
+  query: {
+    page: string; // default = 1
+  };
+  body: {};
 }
 
 interface Response {
   code: "2000";
   data : {
     user: User; // 0️⃣ User
+    next: string | null; // 다음 페이지에 대한 링크 ex) /feeds?page=2
     feeds: Feed[]; // 0️⃣ Feed
   }
 }
