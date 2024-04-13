@@ -63,7 +63,7 @@ interface Request {
   uri: "/feeds?page=";
   method: "GET";
   query: {
-    page: string; // 타입 정의 필요 (default = 1)
+    page: string; // default = 1
   };
   body: {};
 }
