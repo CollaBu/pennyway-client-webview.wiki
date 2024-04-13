@@ -324,6 +324,7 @@ interface Response {
 
 1. 작성 완료, 좋아요 성공, 신고 성공에 대한 응답 데이터는 무엇으로 설정해야 하나요?
 2. 게시물, 유저와 같은 고유 Id 타입 확정 필요 (`string` vs `bigint`)
+   - 유저 ID는 정수로 할 듯
 3. 팔로우 여부와 자기 게시물 여부에 대한 여부 체킹에 대한 방법
    - 변수 하나로 체크하는 방법
      `relationship_status: 'self' | 'following' | 'none'`
