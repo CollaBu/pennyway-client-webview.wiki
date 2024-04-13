@@ -22,7 +22,7 @@ interface Feed {
   id: string | number; // 🚨 질문 리스트 2
   title: string;
   content: string;
-  image: string;
+  thubnail_image: string;
 
   like_count: number;
   comment_count: number;
@@ -35,9 +35,7 @@ interface Feed {
 interface Request {
   uri: '/users/{user_id}/follow';
   method: 'POST';
-  body : {
-    user_id: number;
-  }
+  body : {}
 }
 
 interface Response {
@@ -58,7 +56,7 @@ interface Request {
   uri: "/search/users?q=";
   method: "GET"
   query:{
-    user_id: number;
+    q: number;
   }
   body: {};
 }
@@ -66,7 +64,7 @@ interface Request {
 interface Response {
   code: "2000";
   data:{
-    domains: User[] // 0️⃣ User
+    users: User[] // 0️⃣ User
   }
 }
 
@@ -75,7 +73,7 @@ interface Request {
   uri: "/search/like?q=";
   method: "GET"
   query:{
-    user_id: number;
+    q: number;
   }
   body: {};
 }
@@ -83,7 +81,7 @@ interface Request {
 interface Response {
   code: "2000";
   data:{
-    domains: User[] // 0️⃣ User
+    users: User[] // 0️⃣ User
   }
 }
 
