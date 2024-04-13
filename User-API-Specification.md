@@ -19,7 +19,7 @@ interface User {
 }
 
 interface Feed { 
-  id: string | number; 🚨 질문 리스트 2
+  id: string | number; // 🚨 질문 리스트 2
   title: string;
   content: string;
   image: string;
