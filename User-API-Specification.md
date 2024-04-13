@@ -87,6 +87,7 @@ interface Response {
 
 // 사용자 + (게시물 검색 - 추후 등록된다면)
 `/search/top?q=${}`
+
 // (게시물 검색 - 추후 등록된다면)
 `/search/posts?q=${}`
 
