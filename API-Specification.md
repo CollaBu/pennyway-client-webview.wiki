@@ -200,6 +200,126 @@ interface Response {
 }
 ```
 
+## 유저
+
+|        기능        | 메서드 | URI                     | 비고 |
+| :----------------: | :----: | :---------------------- | :--: |
+|    팔로우 요청     |  POST  | /users/{user_id}/follow |  ⚠️  |
+|    사용자 검색     |  GET   | /users                  |  ⚠️  |
+| 사용자 프로필 조회 |  GET   | /users/{user_id}        |  ⚠️  |
+
+- ✅: 확인 완료
+- ⚠️: 대기 상태
+- ❌: 논의 필요
+
+### 0️⃣ 타입 정의
+```typescript
+interface User {
+  id: number;
+  profile_image: string;
+  name: string; 
+  content: string;
+  relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
+}
+
+interface Feed {
+  id: string | number; // 🚨 질문 리스트 2
+  title: string;
+  content: string;
+  thubnail_image: string;
+
+  like_count: number;
+  comment_count: number;
+};
+
+```
+
+### 1️⃣ 팔로우 요청
+```typescript
+interface Request {
+  uri: '/users/{user_id}/follow';
+  method: 'POST';
+  body : {}
+}
+
+interface Response {
+  code: '2000';
+  data: {
+    // 🚨 질문 리스트 1
+  };
+}
+```
+
+### 2️⃣ 사용자 검색
+
+우선 모든 입력으로 진행, 추후 쓰로틀링 / 디바운스 도입 가능
+
+```typescript
+// 일반 사용자 검색
+interface Request {
+  uri: "/search/users?q=";
+  method: "GET"
+  query:{
+    q: number;
+  }
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data:{
+    users: User[] // 0️⃣ User
+  }
+}
+
+// 좋아요 사용자 검색
+interface Request {
+  uri: "/search/like?q=";
+  method: "GET"
+  query:{
+    q: number;
+  }
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data:{
+    users: User[] // 0️⃣ User
+  }
+}
+
+
+// request
+// 사용자 + (게시물 검색 - 추후 등록된다면)
+`/search/top?q=${}`
+
+// (게시물 검색 - 추후 등록된다면)
+`/search/posts?q=${}`
+
+```
+
+### 3️⃣ 사용자 프로필 조회
+```tsx
+interface Request {
+  uri: '/users/{user_id}?page=';
+  method: 'GET';
+  query: {
+    page: string; // default = 1
+  };
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data : {
+    user: User; // 0️⃣ User
+    next: string | null; // 다음 페이지에 대한 링크 ex) /feeds?page=2
+    feeds: Feed[]; // 0️⃣ Feed
+  }
+}
+```
+
 ## 🚨 질문 리스트
 
 1. 작성 완료, 좋아요 성공, 신고 성공에 대한 응답 데이터는 무엇으로 설정해야 하나요?
@@ -213,66 +333,3 @@ interface Response {
 4. 공개 범위 변수 명 어떤 걸로 정의하는게 좋을까
 5. 신고하기 사유에 대한 변수명과 타입을 어떻게 설정하는 것이 좋을까?
 6. 신고하기 내용에 대한 변수명을 뭐로 설정하는 것이 좋을까?
-
-## 유저
-
-|        기능        | 메서드 | URI                     | 비고 |
-| :----------------: | :----: | :---------------------- | :--: |
-|    팔로우 요청     |  POST  | /users/{user_id}/follow |  ⚠️  |
-|    사용자 검색     |  GET   | /users                  |  ⚠️  |
-| 사용자 프로필 조회 |  GET   | /users/{user_id}        |  ⚠️  |
-
-### 팔로우 요청
-
-```typescript
-// request
-interface Request {
-  user_id: number | string;
-}
-
-// response: 성공 | 실패 응답 코드
-```
-
-### 사용자 검색
-
-쓰로틀링으로 할거냐, 디바운스로 할거냐, 아니면 모든 입력에 대해 검색할 거냐?
-
-```typescript
-// request
-// 사용자 + (게시물 검색 - 현재는 없지만 추후 등록된다면?)
-`/search/top?q=${}`
-
-// (게시물 검색 - 현재는 없지만 추후 등록된다면)
-`/search/posts?q=${}`
-
-// 일반 사용자 검색
-`/search/users?q=${}`
-
-// 좋아요 사용자 검ㅅ개
-`/search/like?q=${}`
-
-// response
-interface Response {
-    users: User[]
-}
-```
-
-### 사용자 프로필 조회
-
-```tsx
-// request
-interface Request {
-  user_id: number | string;
-}
-
-// respnose
-interface Response {
-  user: User;
-  feeds: Feed[];
-  is_follow: boolean; // 팔로우 여부를 user에 넣는게 맞는지, 아니면 분리하는게 맞는지 애매하다!
-}
-```
-
-
-- ✅: 확인 완료
-- ⚠️: 대기 상태
