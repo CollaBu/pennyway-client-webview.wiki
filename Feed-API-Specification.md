@@ -7,9 +7,9 @@
 |     피드 삭제     | DELETE | /feeds/{feed_id}        |  ⚠️  |
 |    피드 좋아요    |  POST  | /feeds/{feed_id}/like   |  ⚠️  |
 |     피드 신고     |  POST  | /feeds/{feed_id}/report |  ⚠️  |
-| preSignedURL 요청 |  .     | .                       |  ❌  |
-| S3 이미지 업로드  |  .      | .                       |  ❌  |
-|  S3 이미지 제거   | .      | .                       |  ❌  |
+| preSignedURL 요청 |   .    | .                       |  ❌  |
+| S3 이미지 업로드  |   .    | .                       |  ❌  |
+|  S3 이미지 제거   |   .    | .                       |  ❌  |
 
 - ✅: 확인 완료
 - ⚠️: 대기 상태
@@ -60,10 +60,10 @@ interface Comment {
 
 ```typescript
 interface Request {
-  uri: "/feeds";
+  uri: "/feeds?page=";
   method: "GET";
   query: {
-    feed_id: number | string;
+    page: string; // 타입 정의 필요 (default = 1)
   };
   body: {};
 }
@@ -71,7 +71,8 @@ interface Request {
 interface Response {
   code: "2000";
   data: {
-    domains: Feed[]; // 0️⃣ Feed
+    next: string | null; // 다음 페이지에 대한 링크 ex) /feeds?page=2
+    feeds: Feed[]; // 0️⃣ Feed
   };
 }
 ```
@@ -102,7 +103,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds?feed_id={feed_id}";
+  uri: "/feeds?feed_id=";
   method: "GET";
   query: {
     feed_id: string | number; // 🚨 질문 리스트 2
@@ -113,10 +114,8 @@ interface Request {
 interface Response {
   code: "2000";
   data: {
-    domain: {
-      feed: Feed; // 0️⃣ Feed
-      comments: Comment[]; // 0️⃣ Comment
-    };
+    feed: Feed; // 0️⃣ Feed
+    comments: Comment[]; // 0️⃣ Comment
   };
 }
 ```
