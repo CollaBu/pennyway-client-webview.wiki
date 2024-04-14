@@ -23,22 +23,22 @@ interface Feed {
 
   user: {
     id: string | number; // 🚨 질문 리스트 2
-    profile_image: string;
+    profileImage: string;
     name: string;
-    relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
+    relationshipStatus: "self" | "following" | "none"; // 🚨 질문 리스트 3
   };
 
   title: string;
   content: string;
   images: string[];
 
-  like_count: number;
-  comment_count: number;
+  likeCount: number;
+  commentCount: number;
 
   is_like: boolean;
   is_bookmark: boolean;
 
-  updated_at: string;
+  updatedAt: string;
 }
 
 interface Comment {
@@ -46,13 +46,13 @@ interface Comment {
 
   user: {
     id: string | number; // 🚨 질문 리스트 2
-    profile_image: string;
+    profileImage: string;
     name: string;
-    relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
+    relationshipStatus: "self" | "following" | "none"; // 🚨 질문 리스트 3
   };
 
   content: string;
-  updated_at: string;
+  updatedAt: string;
 }
 ```
 
@@ -103,10 +103,10 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds?feed_id=";
+  uri: "/feeds?feedId=";
   method: "GET";
   query: {
-    feed_id: string | number; // 🚨 질문 리스트 2
+    feedId: string | number; // 🚨 질문 리스트 2
   };
   body: {};
 }
@@ -124,7 +124,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}";
+  uri: "/feeds/{feedId}";
   method: "PUT";
   body: {
     title: string;
@@ -146,7 +146,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}";
+  uri: "/feeds/{feedId}";
   method: "DELETE";
   body: {};
 }
@@ -163,7 +163,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/like";
+  uri: "/feeds/{feedId}/like";
   method: "POST";
   body: {};
 }
@@ -180,12 +180,12 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/report";
+  uri: "/feeds/{feedId}/report";
   method: "POST";
   body: {
     select: string; // 🚨 질문 리스트 5
     content: string; // 🚨 질문 리스트 6
-    is_blind: boolean;
+    isBlind: boolean;
   };
 }
 
@@ -203,10 +203,15 @@ interface Response {
 2. 게시물, 유저와 같은 고유 Id 타입 확정 필요 (`string` vs `bigint`)
 3. 팔로우 여부와 자기 게시물 여부에 대한 여부 체킹에 대한 방법
    - 변수 하나로 체크하는 방법
-     `relationship_status: 'self' | 'following' | 'none'`
+     `relationshipStatus: 'self' | 'following' | 'none'`
    - 변수 두개로 체크하는 방법
-     `is_follow: boolean`
-     `is_self_feed: boolean`
+     `isFollow: boolean`
+     `isSelfFeed: boolean`
 4. 공개 범위 변수 명 어떤 걸로 정의하는게 좋을까
 5. 신고하기 사유에 대한 변수명과 타입을 어떻게 설정하는 것이 좋을까?
 6. 신고하기 내용에 대한 변수명을 뭐로 설정하는 것이 좋을까?
+
+## ✍️ 피드백
+
+1. user의 id는 정수값으로 설정된다.
+2. API 응답 데이터는 스네이크 케이스가 아닌, 카멜 케이스로 사용된다. ✅
