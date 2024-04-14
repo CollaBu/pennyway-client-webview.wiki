@@ -183,8 +183,8 @@ interface Request {
   uri: "/feeds/{feedId}/report";
   method: "POST";
   body: {
-    select: string; // 🚨 질문 리스트 5
-    content: string; // 🚨 질문 리스트 6
+    category: string;
+    content: string;
     isBlind: boolean;
   };
 }
@@ -209,9 +209,9 @@ interface Response {
      `isSelfFeed: boolean`
 4. 공개 범위 변수 명 어떤 걸로 정의하는게 좋을까
 5. 신고하기 사유에 대한 변수명과 타입을 어떻게 설정하는 것이 좋을까?
-6. 신고하기 내용에 대한 변수명을 뭐로 설정하는 것이 좋을까?
 
 ## ✍️ 피드백
 
 1. user의 id는 정수값으로 설정된다. ✅
 2. API 응답 데이터는 스네이크 케이스가 아닌, 카멜 케이스로 사용된다. ✅
+3. 🚨 질문 리스트 5의 답변으로 현재 문의하기 API에서는 category로 분류하고 있으니 통일성을 위해 여기에서도 category로 하면 좋을 것 같다. ✅
