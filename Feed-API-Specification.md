@@ -22,7 +22,7 @@ interface Feed {
   id: string | number; // 🚨 질문 리스트 2
 
   user: {
-    id: string | number; // 🚨 질문 리스트 2
+    id: number;
     profileImage: string;
     name: string;
     relationshipStatus: "self" | "following" | "none"; // 🚨 질문 리스트 3
@@ -45,7 +45,7 @@ interface Comment {
   id: string | number; // 🚨 질문 리스트 2
 
   user: {
-    id: string | number; // 🚨 질문 리스트 2
+    id: number;
     profileImage: string;
     name: string;
     relationshipStatus: "self" | "following" | "none"; // 🚨 질문 리스트 3
