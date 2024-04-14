@@ -12,20 +12,20 @@
 ```typescript
 interface User {
   id: number;
-  profile_image: string;
+  profileImage: string;
   name: string; 
   content: string;
-  relationship_status: "self" | "following" | "none"; // 🚨 질문 리스트 3
+  relationshipStatus: "self" | "following" | "none"; // 🚨 질문 리스트 3
 }
 
 interface Feed {
   id: string | number; // 🚨 질문 리스트 2
   title: string;
   content: string;
-  thubnail_image: string;
+  thubnailImage: string;
 
-  like_count: number;
-  comment_count: number;
+  likeCount: number;
+  commentCount: number;
 };
 
 ```
