@@ -1,6 +1,7 @@
 |        기능        | 메서드 | URI                     | 비고 |
 | :----------------: | :----: | :---------------------- | :--: |
 |    팔로우 요청     |  POST  | /users/{user_id}/follow |  ⚠️  |
+|    팔로우 확인     |  GET   | /users/{user_id}/follow |  ⚠️  |
 |    사용자 검색     |  GET   | /users                  |  ⚠️  |
 | 사용자 프로필 조회 |  GET   | /users/{user_id}        |  ⚠️  |
 
@@ -15,19 +16,14 @@ interface User {
   profileImage: string;
   name: string; 
   content: string;
-  relationshipStatus: "self" | "following" | "none"; // 🚨 질문 리스트 3
 }
 
-interface Feed {
-  id: string | number; // 🚨 질문 리스트 2
+interface ProfileFeed {
+  id: number; 
   title: string;
   content: string;
   thubnailImage: string;
-
-  likeCount: number;
-  commentCount: number;
 };
-
 ```
 
 ### 1️⃣ 팔로우 요청
@@ -40,14 +36,27 @@ interface Request {
 
 interface Response {
   code: '2000';
+  data: {};
+}
+```
+
+### 2️⃣ 팔로우 확인
+```typescript
+interface Request {
+  uri: '/users/{user_id}/follow';
+  method: 'GET';
+  body : {}
+}
+
+interface Response {
+  code: '2000';
   data: {
-    // 🚨 질문 리스트 1
+    relationshipStatus: "self" | "following" | "none";
   };
 }
 ```
 
-### 2️⃣ 사용자 검색
-
+### 3️⃣ 사용자 검색
 우선 모든 입력으로 진행, 추후 쓰로틀링 / 디바운스 도입 가능
 
 ```typescript
@@ -85,7 +94,6 @@ interface Response {
   }
 }
 
-
 // request
 // 사용자 + (게시물 검색 - 추후 등록된다면)
 `/search/top?q=${}`
@@ -95,14 +103,11 @@ interface Response {
 
 ```
 
-### 3️⃣ 사용자 프로필 조회
-```tsx
+### 4️⃣ 사용자 프로필 조회
+```typescript
 interface Request {
-  uri: '/users/{user_id}?page=';
+  uri: "/users/{user_id}";
   method: 'GET';
-  query: {
-    page: string; // default = 1
-  };
   body: {};
 }
 
@@ -110,19 +115,28 @@ interface Response {
   code: "2000";
   data : {
     user: User; // 0️⃣ User
-    next: string | null; // 다음 페이지에 대한 링크 ex) /feeds?page=2
-    feeds: Feed[]; // 0️⃣ Feed
   }
 }
 ```
 
-## 🚨 질문 리스트
+### 5️⃣ 사용자 프로필 Feed
+```typescript
+interface Request{
+  uri: "/users/{user_id}?page=";
+  method: "GET";
+  query: {
+    page: string; // default = 1
+  };
+}
 
-1. 작성 완료, 좋아요 성공, 신고 성공에 대한 응답 데이터는 무엇으로 설정해야 하나요?
-2. 게시물, 유저와 같은 고유 Id 타입 확정 필요 (`string` vs `bigint`)
-3. 팔로우 여부와 자기 게시물 여부에 대한 여부 체킹에 대한 방법
-   - 변수 하나로 체크하는 방법
-     `relationship_status: 'self' | 'following' | 'none'`
-   - 변수 두개로 체크하는 방법
-     `is_follow: boolean`
-     `is_self_feed: boolean`
+interface Response {
+  code: "2000";
+  data : {
+    feeds: Feed[]; // 0️⃣ ProfileFeed 
+    currentPageNumber: number; // 현재 페이지의 수
+    pageSize: number; // 페이지 크기
+    numberOfElements: number; // 실제 데이터의 수
+    hasNext: boolean; // 다음 존재하는지
+  }
+}
+```
