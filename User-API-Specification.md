@@ -7,27 +7,6 @@
 | 사용자 프로필 조회    |  GET   | /users/{user_id}         |  ✅  |
 |사용자 프로필 피드 조회|  GET   | /users/{user_id}?page=   |  ✅  |
 
-- ✅: 확인 완료
-- ⚠️: 대기 상태
-- ❌: 논의 필요
-
-### 0️⃣ 타입 정의
-```typescript
-interface User {
-  id: number;
-  profileImage: string;
-  name: string; 
-  content: string;
-}
-
-interface ProfileFeed {
-  id: number; 
-  title: string;
-  content: string;
-  thubnailImage: string;
-};
-```
-
 ### 1️⃣ 팔로우 요청
 ```typescript
 interface Request {
