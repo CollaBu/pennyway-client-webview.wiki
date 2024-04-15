@@ -1,0 +1,39 @@
+| 기능                | 메서드 | URI                    | 비고 |
+| :------------------ | :----: | :--------------------- | :--: |
+| 피드 좋아요         |  POST  | /feeds/{feed_id}/likes |  ⚠️  |
+| 피드 좋아요 수 확인 |  GET   | /feeds/{feed_id}/likes |  ⚠️  |
+
+### 1️⃣ 피드 좋아요 조회
+
+```typescript
+interface Request {
+  uri: "/feeds/{feed_id}/likes";
+  method: "GET";
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    like: {
+      count: 10;
+      isLike: true;
+    };
+  };
+}
+```
+
+### 2️⃣ 피드 좋아요
+
+```typescript
+interface Request {
+  uri: "/feeds/{feed_id}/like";
+  method: "POST";
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {};
+}
+```
