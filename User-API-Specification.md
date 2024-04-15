@@ -51,7 +51,7 @@ interface Request {
 interface Response {
   code: '2000';
   data: {
-    relationshipStatus: "self" | "following" | "none";
+    relationshipStatus: "self" | "following" | "none" | "pending";
   };
 }
 ```
@@ -62,10 +62,10 @@ interface Response {
 ```typescript
 // 일반 사용자 검색
 interface Request {
-  uri: "/search/users?q=";
+  uri: "/users?q=";
   method: "GET"
   query:{
-    q: number;
+    q: string;
   }
   body: {};
 }
@@ -79,10 +79,10 @@ interface Response {
 
 // 좋아요 사용자 검색
 interface Request {
-  uri: "/search/like?q=";
+  uri: "/like?q=";
   method: "GET"
   query:{
-    q: number;
+    q: string;
   }
   body: {};
 }
