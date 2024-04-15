@@ -22,5 +22,7 @@
 
 ---
 
-1. [Feed API Specifiation](https://github.com/CollaBu/pennyway-client-webview/wiki/Feed-API-Specification)
-2. [User API Specifiation](https://github.com/CollaBu/pennyway-client-webview/wiki/User-API-Specification)
+- [[Feed API Specification]]
+- [[Comment API Specification]]
+- [[Like API Specification]]
+- [[User API Specification]]
