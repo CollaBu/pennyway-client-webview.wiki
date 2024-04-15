@@ -119,7 +119,7 @@ interface Response {
 }
 ```
 
-### 5️⃣ 사용자 프로필 Feed
+### 5️⃣ 사용자 프로필 피드
 ```typescript
 interface Request{
   uri: "/users/{user_id}?page=";
