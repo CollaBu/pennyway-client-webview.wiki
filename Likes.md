@@ -1,7 +1,7 @@
-| 기능                | 메서드 | URI                    | 비고 |
-| :------------------ | :----: | :--------------------- | :--: |
+| 기능             | 메서드 | URI                    | 비고 |
+| :--------------- | :----: | :--------------------- | :--: |
 | 피드 좋아요 조회 |  GET   | /feeds/{feed_id}/likes |  ⚠️  |
-| 피드 좋아요         |  POST  | /feeds/{feed_id}/likes |  ⚠️  |
+| 피드 좋아요      |  POST  | /feeds/{feed_id}/likes |  ⚠️  |
 
 ### 1️⃣ 피드 좋아요 조회
 
@@ -16,7 +16,7 @@ interface Response {
   code: "2000";
   data: {
     like: {
-      count: 10;
+      totalCount: 10;
       isLike: true;
     };
   };
