@@ -15,7 +15,7 @@ interface Request {
 interface Response {
   code: "2000";
   data: {
-    commentCount: number;
+    totalCount: number;
     comments: Comment[]; // 0️⃣ Comment
   };
 }
