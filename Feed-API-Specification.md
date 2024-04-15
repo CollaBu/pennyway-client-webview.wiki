@@ -71,3 +71,5 @@ interface Comment {
 7. 피드 상세에서 굳이 feed와 comment를 join할 필요가 있을지? `/feeds/{feed_id}`와 `/feeds/{feed_id}/comments`를 비동기 요청으로 받는 게 서로 편할 거라 생각함
 8. Feed List에서 feedId랑 userId를 받아올 수 있으니까 이걸로 게시물 정보 보여주고, 다시 요청해서 작성자와의 관계 및 isLike, isBookMark 받아오게 하면 될듯
    - 이 방법이 아니라면 Join 횟수가 너무 많아져서 오히려 시간이 더 걸릴 수도 있음
+9. report, bookmark 등 단수 명사는 복수 명사로 변경
+10. likeCount는 like에 대한 API 요청으로 받아오는 응답 데이터이므로 totalCount로 변경하는게 좋을 듯!
