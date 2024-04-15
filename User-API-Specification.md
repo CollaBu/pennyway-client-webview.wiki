@@ -1,11 +1,11 @@
 |        기능          | 메서드  | URI                      | 비고 |
 |   :----------------: | :----: | :---------------------- | :--: |
-|    팔로우 요청        |  POST  | /users/{user_id}/follow |  ⚠️  |
-|    팔로우 확인        |  GET   | /users/{user_id}/follow |  ⚠️  |
-|    사용자 검색        |  GET   | /users?q=               |  ⚠️  |
-| 좋아요 사용자 검색    |  GET   | /like?q=                 |  ⚠️  |
-| 사용자 프로필 조회    |  GET   | /users/{user_id}         |  ⚠️  |
-|사용자 프로필 피드 조회|  GET   | /users/{user_id}?page=   |  ⚠️  |
+|    팔로우 요청        |  POST  | /users/{user_id}/follow |  ✅  |
+|    팔로우 확인        |  GET   | /users/{user_id}/follow |  ✅  |
+|    사용자 검색        |  GET   | /users?q=               |  ✅  |
+| 좋아요 사용자 검색    |  GET   | /like?q=                 |  ✅  |
+| 사용자 프로필 조회    |  GET   | /users/{user_id}         |  ✅  |
+|사용자 프로필 피드 조회|  GET   | /users/{user_id}?page=   |  ✅  |
 
 - ✅: 확인 완료
 - ⚠️: 대기 상태
