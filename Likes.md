@@ -16,8 +16,8 @@ interface Response {
   code: "2000";
   data: {
     like: {
-      totalCount: 10;
-      isLike: true;
+      totalCount: number;
+      isLike: boolean;
     };
   };
 }
