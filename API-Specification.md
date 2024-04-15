@@ -1,4 +1,4 @@
-## API Specifation Table
+### API Specifation Table
 
 - [[Feed API Specification]]
 - [[Comment API Specification]]
