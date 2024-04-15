@@ -1,16 +1,18 @@
-|       기능        | 메서드 | URI                       | 비고 |
-| :---------------: | :----: | :------------------------ | :--: |
-|  피드 목록 조회   |  GET   | /feeds                    |  ⚠️  |
-|     피드 작성     |  POST  | /feeds                    |  ⚠️  |
-|     피드 상세     |  GET   | /feeds/{feed_id}          |  ⚠️  |
-|     피드 댓글     |  GET   | /feeds/{feed_id}/comments |  ⚠️  |
-|     피드 수정     |  PUT   | /feeds/{feed_id}          |  ⚠️  |
-|     피드 삭제     | DELETE | /feeds/{feed_id}          |  ⚠️  |
-|    피드 좋아요    |  POST  | /feeds/{feed_id}/like     |  ⚠️  |
-|     피드 신고     |  POST  | /feeds/{feed_id}/report   |  ⚠️  |
-| preSignedURL 요청 |   .    | .                         |  ❌  |
-| S3 이미지 업로드  |   .    | .                         |  ❌  |
-|  S3 이미지 제거   |   .    | .                         |  ❌  |
+|            기능            | 메서드 | URI                       | 비고 |
+| :------------------------: | :----: | :------------------------ | :--: |
+|       피드 목록 조회       |  GET   | /feeds                    |  ⚠️  |
+|         피드 작성          |  POST  | /feeds                    |  ⚠️  |
+|         피드 상세          |  GET   | /feeds/{feed_id}          |  ⚠️  |
+|         피드 댓글          |  GET   | /feeds/{feed_id}/comments |  ⚠️  |
+|         피드 수정          |  PUT   | /feeds/{feed_id}          |  ⚠️  |
+|      팔로우 여부 확인      |  POST  | /users                    |  ⚠️  |
+| 좋아요 및 북마크 여부 확인 |  POST  | /feeds/{feed_id}          |  ⚠️  |
+|         피드 삭제          | DELETE | /feeds/{feed_id}          |  ⚠️  |
+|        피드 좋아요         |  POST  | /feeds/{feed_id}/like     |  ⚠️  |
+|         피드 신고          |  POST  | /feeds/{feed_id}/report   |  ⚠️  |
+|     preSignedURL 요청      |   .    | .                         |  ❌  |
+|      S3 이미지 업로드      |   .    | .                         |  ❌  |
+|       S3 이미지 제거       |   .    | .                         |  ❌  |
 
 - ✅: 확인 완료
 - ⚠️: 대기 상태
@@ -26,12 +28,12 @@ interface Image {
 
 interface Feed {
   id: number;
+  userId: number;
 
   user: {
     id: number;
     profileImage: string;
     name: string;
-    relationshipStatus: "self" | "following" | "none"; // ⚠️ 추후 변경 가능
   };
 
   title: string;
@@ -41,8 +43,8 @@ interface Feed {
   likeCount: number;
   commentCount: number;
 
-  isLike: boolean;
-  isBookmark: boolean;
+  is_like: boolean;
+  is_bookmark: boolean;
 
   updatedAt: string;
 }
@@ -111,11 +113,8 @@ interface Response {
 ```typescript
 // 피드 상세 정보에 대한 요청과 응답
 interface Request {
-  uri: "/feeds/feedId";
+  uri: "/feeds/feed_id";
   method: "GET";
-  query: {
-    feedId: string;
-  };
   body: {};
 }
 
@@ -130,9 +129,6 @@ interface Response {
 interface Request {
   uri: "/feeds/{feed_id}/comments";
   method: "GET";
-  query: {
-    feedId: string;
-  };
   body {}
 }
 
@@ -148,7 +144,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feedId}";
+  uri: "/feeds/{feed_id}";
   method: "PUT";
   body: {
     title: string;
@@ -168,7 +164,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feedId}";
+  uri: "/feeds/{feed_id}";
   method: "DELETE";
   body: {};
 }
@@ -183,7 +179,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feedId}/like";
+  uri: "/feeds/{feed_id}/like";
   method: "POST";
   body: {};
 }
@@ -198,7 +194,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feedId}/report";
+  uri: "/feeds/{feed_id}/report";
   method: "POST";
   body: {
     category: string;
@@ -210,6 +206,43 @@ interface Request {
 interface Response {
   code: "2000";
   data: {};
+}
+```
+
+### 8️⃣ 팔로우 여부 확인
+
+```typescript
+interface Request {
+  uri: "/users";
+  method: "POST";
+  body: {
+    userId: number;
+  };
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    relationshipStatus: "self" | "following" | "none"; // ⚠️ 추후 변경 가능
+  };
+}
+```
+
+### 9️⃣ 좋아요 및 북마크 여부 확인
+
+```typescript
+interface Request {
+  uri: "/feeds/{feed_id}";
+  method: "POST";
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {
+    likeCount: number;
+    commentCount: number;
+  };
 }
 ```
 
@@ -241,3 +274,5 @@ interface Response {
 5. BE에서도 public, friend, private를 사용할 것 같습니다.
 6. RESTful 명세에 의해 요청 url은 /feeds/{feed_id}, 즉 query param을 사용하지 않음.
 7. 피드 상세에서 굳이 feed와 comment를 join할 필요가 있을지? `/feeds/{feed_id}`와 `/feeds/{feed_id}/comments`를 비동기 요청으로 받는 게 서로 편할 거라 생각함
+8. Feed List에서 feedId랑 userId를 받아올 수 있으니까 이걸로 게시물 정보 보여주고, 다시 요청해서 작성자와의 관계 및 isLike, isBookMark 받아오게 하면 될듯
+   - 이 방법이 아니라면 Join 횟수가 너무 많아져서 오히려 시간이 더 걸릴 수도 있음
