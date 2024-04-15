@@ -1,8 +1,8 @@
 | 기능           | 메서드 | URI                             | 비고 |
 | :------------- | :----: | :------------------------------ | :--: |
-| 댓글 조회      |  GET   | /feeds/{feed_id}/comments       |  ⚠️  |
-| 댓글 작성      |  POST  | /feeds/{feed_id}/comments       |  ⚠️  |
-| 댓글 개수 조회 |  GET   | /feeds/{feed_id}/comments/count |  ⚠️  |
+| 댓글 조회      |  GET   | /feeds/{feed_id}/comments       |  ✅  |
+| 댓글 작성      |  POST  | /feeds/{feed_id}/comments       |  ✅  |
+| 댓글 개수 조회 |  GET   | /feeds/{feed_id}/comments/count |  ✅  |
 
 ### 1️⃣ 댓글 조회
 
