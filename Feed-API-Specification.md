@@ -41,7 +41,7 @@ interface Request {
   body: {
     title: string;
     content: string;
-    images: Image[];
+    images: string[];
     scope: "public" | "friend" | "private";
   };
 }
