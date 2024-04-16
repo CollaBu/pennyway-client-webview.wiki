@@ -26,6 +26,7 @@ interface Feed {
   content: string;
   images: Image[];
 
+  createdAt: string;
   updatedAt: string;
 }
 
