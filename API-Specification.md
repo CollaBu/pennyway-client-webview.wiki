@@ -15,7 +15,6 @@ interface Image {
 
 interface Feed {
   id: number;
-  userId: number;
 
   user: {
     id: number;
