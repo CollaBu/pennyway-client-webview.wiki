@@ -5,8 +5,8 @@
 | 피드 상세        |  GET   | /feeds/{feed_id}          |  ✅  |
 | 피드 수정        |  PUT   | /feeds/{feed_id}          |  ✅  |
 | 피드 삭제        | DELETE | /feeds/{feed_id}          |  ✅  |
-| 피드 신고        |  POST  | /feeds/{feed_id}/report   |  ✅  |
-| 북마크 여부 확인 |  GET   | /feeds/{feed_id}/bookmark |  ✅  |
+| 피드 신고        |  POST  | /feeds/{feed_id}/reports   |  ✅  |
+| 북마크 여부 확인 |  GET   | /feeds/{feed_id}/bookmarks |  ✅  |
 
 ### 1️⃣ 피드 목록 조회
 
@@ -108,7 +108,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/report";
+  uri: "/feeds/{feed_id}/reports";
   method: "POST";
   body: {
     category: string;
@@ -127,7 +127,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/bookmark";
+  uri: "/feeds/{feed_id}/bookmarks";
   method: "GET";
   body: {};
 }
