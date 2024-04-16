@@ -26,6 +26,9 @@ interface Feed {
   content: string;
   images: Image[];
 
+  likeCount: number;
+  commentCount: number;
+
   createdAt: string;
   updatedAt: string;
 }
