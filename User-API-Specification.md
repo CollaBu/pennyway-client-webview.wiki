@@ -1,12 +1,12 @@
-|        기능          | 메서드  | URI                      | 비고 |
-|   :----------------: | :----: | :---------------------- | :--: |
-|    팔로우 요청        |  POST  | /users/{user_id}/follow |  ✅  |
-|    팔로우 요청 취소   | DELETE | /users/{user_id}/follow |  ✅  |
-|    팔로우 확인        |  GET   | /users/{user_id}/follow |  ✅  |
-|    사용자 검색        |  GET   | /users?q=               |  ✅  |
-| 좋아요 사용자 검색    |  GET   | /like?q=                 |  ✅  |
-| 사용자 프로필 조회    |  GET   | /users/{user_id}         |  ✅  |
-|사용자 프로필 피드 조회|  GET   | /users/{user_id}?page=   |  ✅  |
+|        기능             | 메서드  | URI                     | 비고 |
+|:-----------------------:| :----: | :---------------------- | :--: |
+|       팔로우 요청        |  POST  | /users/{user_id}/follow |  ✅  |
+|언팔로우 & 팔로우 요청 취소| DELETE | /users/{user_id}/follow |  ✅  |
+|       팔로우 확인        |  GET   | /users/{user_id}/follow |  ✅  |
+|       사용자 검색        |  GET   | /users?q=               |  ✅  |
+|    좋아요 사용자 검색    |  GET   | /like?q=                 |  ✅  |
+|    사용자 프로필 조회    |  GET   | /users/{user_id}         |  ✅  |
+|  사용자 프로필 피드 조회  |  GET   | /users/{user_id}?page=  |  ✅  |
 
 ### 1️⃣ 팔로우 요청
 ```typescript
@@ -22,7 +22,7 @@ interface Response {
 }
 ```
 
-### 2️⃣ 팔로우 요청 취소
+### 2️⃣ 언팔로우 & 팔로우 요청 취소
 ```typescript
 interface Request {
   uri: '/users/{user_id}/follow';
