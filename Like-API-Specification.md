@@ -2,18 +2,19 @@
 | :--------------- | :----: | :--------------------- | :--: |
 | 피드 좋아요 조회 |  GET   | /feeds/{feed_id}/likes |  ✅  |
 | 피드 좋아요      |  POST  | /feeds/{feed_id}/likes |  ✅  |
+| 피드 좋아요 취소 | DELETE | /feeds/{feed_id}/likes |  ✅  |
 
 ### 1️⃣ 피드 좋아요 조회
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/likes";
-  method: "GET";
+  uri: '/feeds/{feed_id}/likes';
+  method: 'GET';
   body: {};
 }
 
 interface Response {
-  code: "2000";
+  code: '2000';
   data: {
     like: {
       totalCount: number;
@@ -27,13 +28,28 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/like";
-  method: "POST";
+  uri: '/feeds/{feed_id}/like';
+  method: 'POST';
   body: {};
 }
 
 interface Response {
-  code: "2000";
+  code: '2000';
+  data: {};
+}
+```
+
+### 3️⃣ 피드 좋아요 취소
+
+```typescript
+interface Request {
+  uri: '/feeds/{feed_id}/like';
+  method: 'DELETE';
+  body: {};
+}
+
+interface Response {
+  code: '2000';
   data: {};
 }
 ```
