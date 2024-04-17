@@ -1,7 +1,7 @@
 | 기능             | 메서드 | URI                    | 비고 |
 | :--------------- | :----: | :--------------------- | :--: |
 | 피드 좋아요 조회 |  GET   | /feeds/{feed_id}/likes |  ✅  |
-| 피드 좋아요      |  POST  | /feeds/{feed_id}/likes |  ✅  |
+| 피드 좋아요      |  PUT  | /feeds/{feed_id}/likes |  ✅  |
 | 피드 좋아요 취소 | DELETE | /feeds/{feed_id}/likes |  ✅  |
 
 ### 1️⃣ 피드 좋아요 조회
@@ -29,7 +29,7 @@ interface Response {
 ```typescript
 interface Request {
   uri: '/feeds/{feed_id}/like';
-  method: 'POST';
+  method: 'PUT';
   body: {};
 }
 
