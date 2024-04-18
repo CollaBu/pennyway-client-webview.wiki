@@ -29,6 +29,9 @@ interface Feed {
   likeCount: number;
   commentCount: number;
 
+  isLike: boolean;
+  isBookmark: boolean;
+
   createdAt: string;
   updatedAt: string;
 }
