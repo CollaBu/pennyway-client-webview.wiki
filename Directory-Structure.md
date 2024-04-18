@@ -6,7 +6,7 @@
     ┣ 📂providers/
     ┣ 📂routers/
     ┗ 📜index.tsx
- ┣ 📂components
+ ┣ 📂features
  ┣ 📂pages
  ┗ 📂shared
     ┣ 📂axios/
@@ -16,7 +16,7 @@
 ```
 
 1. [📂app](#📂app)
-2. [📂components](#📂components)
+2. [📂features](#📂features)
 3. [📂pages](#📂pages)
 4. [📂shared](#📂shared)
 
@@ -69,7 +69,7 @@ export default router;
 
 - **index.tsx**: 애플리케이션의 진입점 역할을 합니다.
 
-## 📂components
+## 📂features
 
 View에 해당하는 부분이 여기에서 정의됩니다. 사용자의 인터랙티브 또한 여기서 정의합니다.
 
@@ -86,8 +86,6 @@ View에 해당하는 부분이 여기에서 정의됩니다. 사용자의 인터
 ## 📂pages
 
 페이지에 해당하는 컴포넌트가 여기에서 정의됩니다. 페이지 진입시 데이터를 가져오는 커스텀 훅도 여기에서 정의합니다.
-
-- FSD 아키텍처를 사용함에 있어, pages 에서는 components를 참조할 수 없어야하는데 entity, feature 모두 나누고 하기에는 아직 힘들 것 같아서 이 부분에 대해서는 규칙을 위배해야할 것 같습니다!
 
 ```tsx
 // pages/feeds/FeedsPage.tsx
