@@ -4,7 +4,7 @@
 
 1. Pull Request on develop branch
 2. Github Actions와 AWS Amplify가 실행됩니다.
-   - `test.yml` workflow에 등록된 lint와 test를 진행합니다.
+   - `test.yml` workflow에 등록된 test를 진행합니다.
    - AWS Amplify가 Pull Request 요청에 대한 Web Preview URL을 댓글로 제공합니다.
 3. 2번 단계가 성공적으로 완료될 시, 코드 리뷰를 진행합니다.
 
