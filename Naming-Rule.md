@@ -33,8 +33,15 @@
 
 ### 5. 스타일시트
 
-- 컴포넌트에 대한 스타일 시트 ex) Component.scss - 파스칼 케이스로 작성해주세요.
-- 공용 스타일 시트 ex) colors.scss - 카멜 케이스로 작성해주세요.
+- 컴포넌트에 대한 스타일 시트는 **PascalCase**로 작성해주세요.
+    - ✅ `BigButton.scss`
+    - ❌ `big-button.scss`
+- 공용 스타일 시트는 **camelCase**로 작성해주세요.
+    - ✅ `colors.scss`
+    - ❌ `Colors.scss`
+- 스타일 시트 클래스는 **kebab-case**로 작성해주세요.
+    - ✅ `.confirm-modal`
+    - ❌ `.ConfirmModal`
 
 ### 6. 변수명
 
