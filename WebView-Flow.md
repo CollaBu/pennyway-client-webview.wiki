@@ -1,3 +1,3 @@
-## WebView Flow
+## WebView S
 
-![image](https://github.com/CollaBu/pennyway-client-webview/assets/44726494/fc9c7975-bf72-4949-8c59-cd106b51ce08)
+![기본 시나리오](https://github.com/CollaBu/pennyway-client-webview/assets/44726494/e4ceea16-b60e-42d7-802a-76383c0e4ac5)
