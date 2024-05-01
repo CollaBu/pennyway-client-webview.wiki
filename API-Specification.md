@@ -56,6 +56,10 @@ interface User {
   profileImage: string;
   name: string; 
   content: string;
+
+  feedCount: number;
+  followingCount: number;
+  followerCount: number;
 }
 
 interface ProfileFeed {
@@ -63,5 +67,8 @@ interface ProfileFeed {
   title: string;
   content: string;
   thubnailImage: string;
+
+  likeCount: number;
+  commentCount: number;
 };
 ```
