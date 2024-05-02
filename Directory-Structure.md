@@ -141,7 +141,7 @@ export function usePrefetchFeeds(): void {
 
 ## 📂features
 
-View에 해당하는 부분이 여기에서 정의됩니다. 사용자의 인터랙티브 또한 여기서 정의합니다.
+비즈니스 로직을 포함하는 View들이 이 단계에서 정의됩니다.
 
 ### feeds/
 
