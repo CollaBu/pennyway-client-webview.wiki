@@ -1,4 +1,11 @@
 # 전체 디렉터리 구조
+> 💡 FSD Architecture를 커스텀하여 사용합니다.
+
+- features, entities 2단계를 통합해 features단계로 설정하였습니다.
+<div align="center">
+  <img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/5ee680f1-77a6-494b-b0e9-24fe20ed55a9" width="600">
+</div>
+<br/>
 
 ```
 📦src
@@ -6,8 +13,9 @@
     ┣ 📂providers/
     ┣ 📂routers/
     ┗ 📜index.tsx
- ┣ 📂features
  ┣ 📂pages
+ ┣ 📂widgets
+ ┣ 📂features
  ┗ 📂shared
     ┣ 📂axios/
     ┣ 📂styles/
@@ -16,9 +24,10 @@
 ```
 
 1. [📂app](#📂app)
-2. [📂features](#📂features)
-3. [📂pages](#📂pages)
-4. [📂shared](#📂shared)
+2. [📂pages](#📂pages)
+3. [📂widgets](#📂widgets)
+4. [📂features](#📂features)
+5. [📂shared](#📂shared)
 
 ## 📂app
 
@@ -69,20 +78,6 @@ export default router;
 
 - **index.tsx**: 애플리케이션의 진입점 역할을 합니다.
 
-## 📂features
-
-View에 해당하는 부분이 여기에서 정의됩니다. 사용자의 인터랙티브 또한 여기서 정의합니다.
-
-### feeds/
-
-- hooks/useLike.tsx
-
-- Feeds.tsx
-- FeedItem.tsx
-- Feeds.scss
-
-...
-
 ## 📂pages
 
 페이지에 해당하는 컴포넌트가 여기에서 정의됩니다. 페이지 진입시 데이터를 가져오는 커스텀 훅도 여기에서 정의합니다.
@@ -130,6 +125,32 @@ export function usePrefetchFeeds(): void {
   });
 }
 ```
+
+## 📂widgets
+
+하위의 레이어들을 이용해 페이지에 사용되는 독립적인 UI 컴포넌트를 만드는 단계입니다.
+
+### feeds/
+
+ -  FeedMainHeader.tsx
+
+ -  FeedMain.tsx
+
+...
+
+
+## 📂features
+
+View에 해당하는 부분이 여기에서 정의됩니다. 사용자의 인터랙티브 또한 여기서 정의합니다.
+
+### feeds/
+
+- hooks/useLike.tsx
+
+- Like.tsx
+- FeedItem.tsx
+
+...
 
 ## 📂shared
 
