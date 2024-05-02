@@ -26,7 +26,7 @@ interface Response {
     currentPageNumber: number; // 현재 페이지의 수
     pageSize: number; // 페이지 크기
     numberOfElements: number; // 실제 데이터의 수
-    hasNext: boolean; // 다음 존재하는지
+    hasNextPage: boolean; // 다음 존재하는지
   };
 }
 ```
