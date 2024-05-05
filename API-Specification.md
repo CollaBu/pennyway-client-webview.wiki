@@ -71,8 +71,4 @@ interface ProfileFeed {
   likeCount: number;
   commentCount: number;
 };
-
-interface Relationship {
-  relationshipStatus: 'self' | 'following' | 'none' | 'pending';
-}
 ```
