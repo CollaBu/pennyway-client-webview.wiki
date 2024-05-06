@@ -38,7 +38,6 @@ interface Request {
   uri: "/feeds";
   method: "POST";
   body: {
-    title: string;
     content: string;
     images: string[];
     scope: "public" | "friend" | "private";
@@ -75,7 +74,6 @@ interface Request {
   uri: "/feeds/{feed_id}";
   method: "PUT";
   body: {
-    title: string;
     content: string;
     images: string[];
     scope: "public" | "friend" | "private";
