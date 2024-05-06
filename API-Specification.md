@@ -22,7 +22,6 @@ interface Feed {
     name: string;
   };
 
-  title: string;
   content: string;
   images: Image[];
 
