@@ -8,10 +8,11 @@
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/comments?page=";
+  uri: "/feeds/{feed_id}/comments?page={}&count={}";
   method: "GET";
   query: {
     page: string; // default = 1
+    count: string; // default = 10
   }
   body {}
 }
