@@ -11,10 +11,11 @@
 
 ```typescript
 interface Request {
-  uri: "/feeds?page=";
+  uri: "/feeds?page={}&count={}";
   method: "GET";
   query: {
     page: string; // default = 1
+    count: string; // default = 10
   };
   body: {};
 }
