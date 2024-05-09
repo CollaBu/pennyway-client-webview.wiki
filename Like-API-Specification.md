@@ -28,7 +28,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/like';
+  uri: '/feeds/{feed_id}/likes';
   method: 'PUT';
   body: {};
 }
@@ -43,7 +43,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/like';
+  uri: '/feeds/{feed_id}/likes';
   method: 'DELETE';
   body: {};
 }
