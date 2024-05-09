@@ -55,7 +55,6 @@ interface Comment {
 interface User {
   id: number;
   profileImage: string;
-  name: string; 
   content: string;
 
   feedCount: number;
@@ -68,6 +67,7 @@ interface ProfileFeed {
   title: string;
   content: string;
   thubnailImage: string;
+  locked: boolean; 
 
   likeCount: number;
   commentCount: number;
