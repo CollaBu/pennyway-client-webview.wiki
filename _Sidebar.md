@@ -14,7 +14,9 @@
    - [[Feed API Specification]]
    - [[Comment API Specification]]
    - [[Like API Specification]]
-   - [[User API Specification]]
+   - [[Follow API Specification]]
+   - [[Search API Specification]]
+   - [[Profile API Specification]]
    - [[Q&A]]
 
 ### 🧑‍💻 기타
