@@ -56,6 +56,7 @@ interface User {
   id: number;
   profileImage: string;
   content: string;
+  locked: boolean; 
 
   feedCount: number;
   followingCount: number;
@@ -67,7 +68,6 @@ interface ProfileFeed {
   title: string;
   content: string;
   thubnailImage: string;
-  locked: boolean; 
 
   likeCount: number;
   commentCount: number;
