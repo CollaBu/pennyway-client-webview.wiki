@@ -5,7 +5,7 @@
 - [[Like API Specification]]
 - [[Follow API Specification]]
 - [[Search API Specification]]
-- [[Profile API Specification]]
+- [[User API Specification]]
 
 ### 0️⃣ 타입 정의
 
