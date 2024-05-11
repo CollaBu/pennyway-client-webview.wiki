@@ -3,7 +3,7 @@
 |    사용자 조회           |  GET   | /users/{user_id}         |  ✅  |
 |  사용자 프로필 피드 조회  |  GET   | /profile/{user_id}?page=  |  ✅  |
 
-### 6️⃣ 사용자 조회
+### 1️⃣ 사용자 조회
 ```typescript
 interface Request {
   uri: "/users/{user_id}";
@@ -19,7 +19,7 @@ interface Response {
 }
 ```
 
-### 7️⃣ 사용자 프로필 피드 조회
+### 2️⃣ 사용자 프로필 피드 조회
 ```typescript
 interface Request{
   uri: "/users/{user_id}?page=";
