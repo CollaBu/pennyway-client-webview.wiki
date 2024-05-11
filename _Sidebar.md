@@ -16,7 +16,7 @@
    - [[Like API Specification]]
    - [[Follow API Specification]]
    - [[Search API Specification]]
-   - [[Profile API Specification]]
+   - [[User API Specification]]
    - [[Q&A]]
 
 ### 🧑‍💻 기타
