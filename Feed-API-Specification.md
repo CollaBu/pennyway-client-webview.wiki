@@ -121,3 +121,18 @@ interface Response {
   data: {};
 }
 ```
+
+### 7️⃣ 북마크
+
+```typescript
+interface Request {
+  uri: "/feeds/{feed_id}/bookmark";
+  method: "PUT";
+  body: {};
+}
+
+interface Response {
+  code: "2000";
+  data: {};
+}
+```
