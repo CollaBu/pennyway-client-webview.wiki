@@ -1,12 +1,12 @@
 | 기능             | 메서드 | URI                       | 비고 |
 | :--------------- | :----: | :------------------------ | :--: |
 | 피드 목록 조회   |  GET   | /feeds                    |  ✅  |
-| 피드 작성        |  POST  | /feeds                    |  ✅  |
-| 피드 상세        |  GET   | /feeds/{feed_id}          |  ✅  |
-| 피드 수정        |  PUT   | /feeds/{feed_id}          |  ✅  |
-| 피드 삭제        | DELETE | /feeds/{feed_id}          |  ✅  |
-| 피드 신고        |  POST  | /feeds/{feed_id}/reports   |  ✅  |
-| 피드 북마크      |  PUT   | /feeds/{feed_id}/bookmarks |  ✅  |
+| 피드 작성        |  POST  | /feeds                    |  ❌  |
+| 피드 상세        |  GET   | /feeds/{feed_id}          |  ❌  |
+| 피드 수정        |  PUT   | /feeds/{feed_id}          |  ❌  |
+| 피드 삭제        | DELETE | /feeds/{feed_id}          |  ❌  |
+| 피드 신고        |  POST  | /feeds/{feed_id}/reports   |  ❌  |
+| 피드 북마크      |  PUT   | /feeds/{feed_id}/bookmarks |  ❌  |
 
 ### 1️⃣ 피드 목록 조회
 
