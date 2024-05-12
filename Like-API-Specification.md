@@ -18,7 +18,7 @@ interface Response {
   data: {
     like: {
       totalCount: number;
-      isLike: boolean;
+      isLiked: boolean;
     };
   };
 }
@@ -30,7 +30,9 @@ interface Response {
 interface Request {
   uri: '/feeds/{feed_id}/likes';
   method: 'PUT';
-  body: {};
+  body: {
+    isLiked: boolean;
+  };
 }
 
 interface Response {
@@ -50,6 +52,8 @@ interface Request {
 
 interface Response {
   code: '2000';
-  data: {};
+  body: {
+    isLiked: boolean;
+  };
 }
 ```
