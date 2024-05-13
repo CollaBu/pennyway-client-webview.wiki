@@ -6,7 +6,6 @@
 | 피드 수정        |  PUT   | /feeds/{feed_id}          |  ❌  |
 | 피드 삭제        | DELETE | /feeds/{feed_id}          |  ❌  |
 | 피드 신고        |  POST  | /feeds/{feed_id}/reports   |  ❌  |
-| 피드 북마크      |  PUT   | /feeds/{feed_id}/bookmarks |  ❌  |
 
 ### 1️⃣ 피드 목록 조회
 
@@ -114,21 +113,6 @@ interface Request {
     content: string;
     isBlind: boolean;
   };
-}
-
-interface Response {
-  code: "2000";
-  data: {};
-}
-```
-
-### 7️⃣ 북마크
-
-```typescript
-interface Request {
-  uri: "/feeds/{feed_id}/bookmarks";
-  method: "PUT";
-  body: {};
 }
 
 interface Response {
