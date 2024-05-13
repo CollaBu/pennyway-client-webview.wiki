@@ -14,6 +14,7 @@
    - [[Feed API Specification]]
    - [[Comment API Specification]]
    - [[Like API Specification]]
+   - [[Bookmark API Specification]]
    - [[Follow API Specification]]
    - [[Search API Specification]]
    - [[User API Specification]]
