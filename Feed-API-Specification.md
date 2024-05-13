@@ -126,7 +126,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/bookmark";
+  uri: "/feeds/{feed_id}/bookmarks";
   method: "PUT";
   body: {};
 }
