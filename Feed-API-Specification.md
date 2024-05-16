@@ -1,12 +1,13 @@
-| 기능           | 메서드 | URI                      | 비고 |
-| :------------- | :----: | :----------------------- | :--: |
-| 피드 목록 조회 |  GET   | /feeds                   |  ✅  |
-| 피드 작성      |  POST  | /feeds                   |  ❌  |
-| 피드 상세      |  GET   | /feeds/{feed_id}         |  ❌  |
-| 피드 수정      |  PUT   | /feeds/{feed_id}         |  ❌  |
-| 피드 삭제      | DELETE | /feeds/{feed_id}         |  ❌  |
-| 피드 신고      |  POST  | /feeds/{feed_id}/reports |  ✅  |
-| 피드 숨기기    |  PUT   | /feeds/{feed_id}/hides   |  ❌  |
+| 기능             | 메서드 | URI                      | 비고 |
+| :--------------- | :----: | :----------------------- | :--: |
+| 피드 목록 조회   |  GET   | /feeds                   |  ✅  |
+| 피드 작성        |  POST  | /feeds                   |  ❌  |
+| 피드 상세        |  GET   | /feeds/{feed_id}         |  ❌  |
+| 피드 수정        |  PUT   | /feeds/{feed_id}         |  ❌  |
+| 피드 삭제        | DELETE | /feeds/{feed_id}         |  ❌  |
+| 피드 신고        |  POST  | /feeds/{feed_id}/reports |  ✅  |
+| 피드 숨기기      |  PUT   | /feeds/{feed_id}/hides   |  ✅  |
+| 피드 숨기기 취소 | DELETE | /feeds/{feed_id}/hides   |  ✅  |
 
 ### 1️⃣ 피드 목록 조회
 
@@ -128,6 +129,23 @@ interface Response {
 interface Request {
   uri: '/feeds/{feed_id}/hides';
   method: 'PUT';
+  body: {};
+}
+
+interface Response {
+  code: '2000';
+  data: {
+    isHidden: boolean;
+  };
+}
+```
+
+### 8️⃣ 피드 숨기기 취소
+
+```typescript
+interface Request {
+  uri: '/feeds/{feed_id}/hides';
+  method: 'DELETE';
   body: {};
 }
 
