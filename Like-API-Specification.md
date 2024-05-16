@@ -28,16 +28,16 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/like';
-  method: 'POST';
-  body: {
-    isLiked: boolean;
-  };
+  uri: '/feeds/{feed_id}/likes';
+  method: 'PUT';
+  body: {};
 }
 
 interface Response {
   code: '2000';
-  data: {};
+  data: {
+    isLiked: boolean;
+  };
 }
 ```
 
