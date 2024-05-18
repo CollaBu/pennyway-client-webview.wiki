@@ -13,7 +13,7 @@
 
 #### 상태 관리
 
-- React Query v5.25.0
+- React Query v5.29.2
 - Zustand v4.5.2
 
 #### 통신
