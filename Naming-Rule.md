@@ -81,3 +81,8 @@
 - 만약 단어에 세부 분류나 성격이 포함되어 있다면 점(`.`)으로 구분해주세요.
    - ✅ `login.validation.ts`, `signup.validation.ts`,
    - ❌ `loginValidation.ts`
+
+### 12. 테스트 코드를 담당하는 파일
+
+- 단위 테스트: `OOO.unit.test.tsx`
+- 통합 테스트: `OOO.integration.test.tsx`
