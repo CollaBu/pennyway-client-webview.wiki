@@ -1,3 +1,7 @@
+### 📗 Ground Rule
+
+- [[Agile Process]]
+
 ### 🤝 Convention
 
 - [[Naming Rule]]
@@ -5,8 +9,9 @@
 - [[Commit Convention]]
 - [[Pull Request Convention]]
 
-### 🛠️ 설계
+### ⚙️ Software Design - Frontend
 
+- [[Application Spec]]
 - [[Directory Structure]]
 - [[CI/CD Pipeline]]
 - [[API Specification]]
@@ -22,7 +27,6 @@
 
 ### 🧑‍💻 기타
 
-- [[Application Spec]]
 - [[WebView Flow]]
 - [[Agile Process]]
 - [[Configuration Files]]
