@@ -3,20 +3,21 @@
 
 - features, entities 2단계를 통합해 features단계로 설정하였습니다.
 <div align="center">
-  <img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/5ee680f1-77a6-494b-b0e9-24fe20ed55a9" width="600">
+  <img src="https://github.com/CollaBu/pennyway-client-webview/assets/44726494/0890b39c-eb37-412c-ad64-1af820f95300" width="600">
 </div>
 <br/>
 
 ```
 📦src
- ┣ 📂app
+ ┣ 📂app/
     ┣ 📂providers/
     ┣ 📂routers/
     ┗ 📜index.tsx
- ┣ 📂pages
- ┣ 📂widgets
- ┣ 📂features
- ┗ 📂shared
+ ┣ 📂pages/
+ ┣ 📂widgets/
+ ┣ 📂features/
+ ┣ 📂entities/
+ ┗ 📂shared/
     ┣ 📂axios/
     ┣ 📂styles/
     ┣ 📂ui/
@@ -27,7 +28,8 @@
 2. [📂pages](#📂pages)
 3. [📂widgets](#📂widgets)
 4. [📂features](#📂features)
-5. [📂shared](#📂shared)
+5. [📂entities(#📂entities)
+6. [📂shared](#📂shared)
 
 ## 📂app
 
@@ -152,6 +154,13 @@ export function usePrefetchFeeds(): void {
 
 ...
 
+## 📂entities
+
+비즈니스 엔티티를 정의합니다. 사용자, 리뷰 등이 포함됩니다.
+
+- users/
+- feeds/
+
 ## 📂shared
 
 재사용 가능한 컴포넌트와 유틸리티 함수, axios 설정 등이 여기에서 정의됩니다.
@@ -166,7 +175,7 @@ import axios from "axios";
 const SERVER_URL = process.env.REACT_APP_SERVER_URL;
 
 export const axiosInstance = axios.create({
-  baseURL: SERVER_URL,
+  baseURL: '',
   timeout: 20000,
   headers: {
     "Content-Type": "application/json",
