@@ -18,7 +18,7 @@
 
 #### 통신
 
-- Axios v1.6.7
+- Axios v1.6.8
 
 #### 패키지 관리자
 
@@ -32,17 +32,16 @@
 #### 자동화 및 테스트 프레임워크
 
 - github actions
-- Jest v29.7.0
-- Vitest v1.4.0
-- @testing-library/react v14.2.2
+- Vitest v1.5.0
+- @testing-library/react v14.3.1
 
 ### 모킹 라이브러리
 
-- MSW v2.2.13
+- MSW v2.2.14
 
-#### 빌드 및 배포
+#### 빌드 및 패키지 관리자
 
-- Vite v5.1.5
+- Vite v5.2.9
 - Docker container
 - Amazon EC2
 
