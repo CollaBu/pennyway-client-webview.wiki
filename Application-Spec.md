@@ -47,7 +47,10 @@
 - Amazon EC2
 
 #### 협업 도구
+
 - Github: 버전 관리
 - Jira: 업무 흐름 및 이슈 관리
 - Confluence: 데일리 스크럼, 계획 회의, 리뷰 회의 등 문서 관리
 - Discord: 직군간 소통 및 비대면 회의
+- Figma: UI 관리
+- [Notion](https://polar-cheek-a39.notion.site/Pennyway-CollaBu-0e178469c08b4d3aa51061eb8de4bc24): 프로젝트 관리 및 문서 작성 도구
