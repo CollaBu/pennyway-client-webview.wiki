@@ -8,7 +8,6 @@
 ### 🛠️ 설계
 
 - [[Directory Structure]]
-- [[Design Pattern]]
 - [[CI/CD Pipeline]]
 - [[API Specification]]
    - [[Feed API Specification]]
