@@ -28,7 +28,7 @@
 2. [📂pages](#📂pages)
 3. [📂widgets](#📂widgets)
 4. [📂features](#📂features)
-5. [📂entities(#📂entities)
+5. [📂entities](#📂entities)
 6. [📂shared](#📂shared)
 
 ## 📂app
