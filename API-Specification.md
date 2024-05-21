@@ -63,13 +63,4 @@ interface User {
   followingCount: number;
   followerCount: number;
 }
-
-interface ProfileFeed {
-  id: number; 
-  content: string;
-  thubnailImage: string;
-
-  likeCount: number;
-  commentCount: number;
-};
 ```
