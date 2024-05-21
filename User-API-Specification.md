@@ -1,7 +1,7 @@
 |        기능             | 메서드  | URI                     | 비고 |
 |:-----------------------:| :----: | :---------------------- | :--: |
 |    사용자 조회           |  GET   | /users/{user_id}         |  ✅  |
-|  사용자 프로필 피드 조회  |  GET   | /users/{user_id}/feeds?page=  |  ✅  |
+|  사용자별 피드 조회      |  GET   | /users/{user_id}/feeds?page=  |  ✅  |
 
 ### 1️⃣ 사용자 조회
 ```typescript
@@ -19,7 +19,7 @@ interface Response {
 }
 ```
 
-### 2️⃣ 사용자 프로필 피드 조회
+### 2️⃣ 사용자별 피드 조회
 ```typescript
 interface Request{
   uri: "/users/{user_id}?page=";
