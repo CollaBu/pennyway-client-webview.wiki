@@ -28,5 +28,4 @@
 ### 🧑‍💻 기타
 
 - [[WebView Flow]]
-- [[Agile Process]]
 - [[Configuration Files]]
