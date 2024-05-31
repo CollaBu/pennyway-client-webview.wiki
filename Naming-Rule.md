@@ -42,6 +42,16 @@
 - 스타일 시트 클래스는 **kebab-case**로 작성해주세요.
     - ✅ `.confirm-modal`
     - ❌ `.ConfirmModal`
+- 다음의 계층 구조를 따르며 작성해주세요.
+- 최상위 레이아웃 정의는 **wrapper**를 사용해주세요.
+    - ✅ .page-wrapper, .section-wrapper
+    - ❌ .pageWrapper, .sectionWrapper
+- 섹션 내부의 특정 블록 정의는 **container**를 사용해주세요.
+    - ✅ .content-container, .form-container
+    - ❌ .contentContainer, .formContainer
+- 개별 요소나 그룹 정의에는 **box**를 사용해주세요.
+    - ✅ .info-box, .image-box
+    - ❌ .infoBox, .imageBox
 
 ### 6. 변수명
 
