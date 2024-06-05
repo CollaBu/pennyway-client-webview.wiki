@@ -21,7 +21,7 @@ interface Feed {
   user: {
     id: number;
     profileImage: string;
-    name: string;
+    username: string;
   };
 
   content: string;
@@ -43,7 +43,7 @@ interface Comment {
   user: {
     id: number;
     profileImage: string;
-    name: string;
+    username: string;
   };
 
   content: string;
@@ -56,6 +56,7 @@ interface User {
   id: number;
   profileImage: string;
   name: string;
+  username: string;
   content: string;
   locked: boolean; 
 
