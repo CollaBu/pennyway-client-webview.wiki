@@ -14,7 +14,9 @@ interface Request {
 
 interface Response {
   code: '2000';
-  data: {};
+  data: {
+    relationshipStatus: "self" | "following" | "none" | "pending";
+  };
 }
 ```
 
@@ -28,7 +30,9 @@ interface Request {
 
 interface Response {
   code: '2000';
-  data: {};
+  data: {
+    relationshipStatus: "self" | "following" | "none" | "pending";
+  };
 }
 ```
 
